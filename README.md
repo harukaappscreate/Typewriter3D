@@ -29,7 +29,7 @@ An authentic 3D mechanical typewriter simulation running in your browser.
   キーの押し込みに連動して活字棒（Typebar）が扇状に跳ね上がり、プラテン（円筒ゴム）を打鍵。打つごとにキャリッジ（台車）がカチッカチッと左へ進み、行末手前では真鍮のベルが鳴り響きます。
 - 🖋️ **リアルなインク・用紙シミュレーション (Ink & Paper Physics)**  
   打鍵ごとの微妙なブレ、インクのかすれ、にじみ、活字ごとの個体差をプロシージャルに生成。紙がいっぱいになると自動で引き抜かれ、机の左の原稿の山へとひらひらと積もっていきます。
-- 🔊 **完全プロシージャルな Web Audio 合成音 (100% Synthesized Audio)**  
+- 🔊 **プロシージャルな Web Audio 合成音 (Synthesized Audio)**  
   音声ファイル（WAV/MP3）は一切使っていません。金属の衝突音、キートップのカチャカチャ音、ベルの余韻、キャリッジリターンの滑走音まで、すべて Web Audio API のオシレーター・ノイズ・フィルターでリアルタイム合成しています。
 - 📋 **クリップボードからの流し込み (Paste & Auto-Type)**  
   `⌘V` / `Ctrl+V`、またはツールバーの「流し込み」から貼り付けた文章を、機械が1字ずつ実際に打ちます。活字棒・音・キャリッジ・改行・紙替えまですべて連動。速さは「ゆっくり」から「機関銃」まで調整でき、句読点や単語の切れ目で人らしく間を置きます。行末では単語の途中で切らずに折り返し、全角英数字やスマートクォートは自動で打てる文字に変換（日本語は活字がないため飛ばします）。途中で自分のキーを打つと一時停止します。
@@ -124,7 +124,7 @@ Typewriter3D/
 │   │   ├── InkRenderer.js  # インクの滲み・かすれ・打鍵個体差描画
 │   │   └── PaperStack.js   # 排紙アニメーションと原稿の山
 │   ├── audio/
-│   │   ├── AudioEngine.js  # Web Audio API による完全動的物理音響合成
+│   │   ├── AudioEngine.js  # Web Audio API による動的な物理音響合成
 │   │   └── soundProfiles.js # 打鍵音・ベル・部屋の響きのプリセット
 │   ├── fx/
 │   │   ├── Environment.js  # 書斎の机・真鍮ランプ・光の円錐・埃パーティクル
@@ -136,7 +136,7 @@ Typewriter3D/
 │   └── ui/
 │       └── UI.js           # レトロHUD・設定モーダル・原稿ギャラリー
 ├── vendor/
-│   └── three/              # Three.js (r186.1) & アドオン（オフライン完全対応）
+│   └── three/              # Three.js (r186.1) & アドオン（オフラインで動く）
 ├── assets/
 │   ├── fonts/              # Special Elite / Courier Prime
 │   ├── favicon.svg         # ベクターファビコン
@@ -152,7 +152,7 @@ Typewriter3D/
 ## 🛠️ 技術スタック (Tech Stack)
 
 - **3D Graphics**: [Three.js](https://threejs.org/) (r186.1, WebGL2)
-- **Audio**: Web Audio API (オシレーター & バンドパスフィルターによる完全動的合成)
+- **Audio**: Web Audio API (オシレーター & バンドパスフィルターによる動的合成)
 - **Language**: Vanilla JavaScript (ES2022+ / ES Modules)
 - **Styling**: Vanilla CSS (CSS Variables, Glassmorphism, Vintage Paper Texture)
 - **No Bundler**: Vite / Webpack などのビルドツールを挟まずブラウザネイティブの `importmap` で稼働
